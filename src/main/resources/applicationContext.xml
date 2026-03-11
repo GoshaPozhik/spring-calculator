@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="tokenizer" class="ru.itis.calculator.service.impl.DefaultTokenizer"/>
+    <bean id="expressionConverter" class="ru.itis.calculator.service.impl.RpnConverter"/>
+    <bean id="expressionEvaluator" class="ru.itis.calculator.service.impl.RpnEvaluator"/>
+    <bean id="outputFormatter" class="ru.itis.calculator.service.impl.DefaultOutputFormatter"/>
+
+    <bean id="calculatorEngine" class="ru.itis.calculator.service.impl.ConsoleCalculatorEngine">
+        <constructor-arg ref="tokenizer"/>
+        <constructor-arg ref="expressionConverter"/>
+        <constructor-arg ref="expressionEvaluator"/>
+        <constructor-arg ref="outputFormatter"/>
+    </bean>
+
+</beans>
